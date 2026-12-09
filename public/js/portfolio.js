@@ -50,6 +50,42 @@ textNodes.forEach((textNode) => {
 });
 
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const catCursorFollower = document.querySelector('.cat-cursor-follower');
+
+if (catCursorFollower && window.matchMedia('(hover: hover) and (pointer: fine)').matches && !prefersReducedMotion) {
+    let pointerX = 0;
+    let pointerY = 0;
+    let positionUpdatePending = false;
+
+    const updateCatPosition = () => {
+        positionUpdatePending = false;
+        catCursorFollower.style.setProperty('--cat-x', `${pointerX}px`);
+        catCursorFollower.style.setProperty('--cat-y', `${pointerY}px`);
+        catCursorFollower.classList.add('is-visible');
+    };
+
+    window.addEventListener('pointermove', (event) => {
+        if (event.pointerType !== 'mouse') {
+            return;
+        }
+
+        pointerX = event.clientX;
+        pointerY = event.clientY;
+
+        if (!positionUpdatePending) {
+            positionUpdatePending = true;
+            window.requestAnimationFrame(updateCatPosition);
+        }
+    }, { passive: true });
+
+    document.documentElement.addEventListener('pointerleave', () => {
+        catCursorFollower.classList.remove('is-visible');
+    });
+
+    window.addEventListener('blur', () => {
+        catCursorFollower.classList.remove('is-visible');
+    });
+}
 
 if ('IntersectionObserver' in window && !prefersReducedMotion) {
     const sectionObserver = new IntersectionObserver((entries, observer) => {
@@ -70,6 +106,26 @@ if ('IntersectionObserver' in window && !prefersReducedMotion) {
 document.querySelectorAll('[data-project]').forEach((button) => {
     button.addEventListener('click', () => {
         document.getElementById(button.dataset.project)?.showModal();
+    });
+});
+
+document.querySelectorAll('.education-card').forEach((card) => {
+    const selectCard = () => {
+        document.querySelectorAll('.education-card.is-active').forEach((activeCard) => {
+            activeCard.classList.remove('is-active');
+            activeCard.setAttribute('aria-pressed', 'false');
+        });
+
+        card.classList.add('is-active');
+        card.setAttribute('aria-pressed', 'true');
+    };
+
+    card.addEventListener('click', selectCard);
+    card.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter' || event.key === ' ') {
+            event.preventDefault();
+            selectCard();
+        }
     });
 });
 

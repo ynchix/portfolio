@@ -5,7 +5,7 @@
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="theme-color" content="#eee8dd">
         <meta name="description" content="Kyra Sydney Anos — IT student, student leader, and curious creative from Digos City.">
-        <title>Kyra Sydney Anos | Portfolio</title>
+        <title>ynchix | portfolio</title>
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
         <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -17,12 +17,21 @@
         @endif
     </head>
     <body>
+        <div class="cat-sticker-field" aria-hidden="true">
+            <img class="cat-sticker-float cat-sticker-float-one" src="{{ asset('images/cat-sticker-sleepy.png') }}" alt="">
+            <img class="cat-sticker-float cat-sticker-float-two" src="{{ asset('images/cat-sticker-top-right.png') }}" alt="">
+            <img class="cat-sticker-float cat-sticker-float-three" src="{{ asset('images/cat-sticker-glasses.png') }}" alt="">
+            <img class="cat-sticker-float cat-sticker-float-four" src="{{ asset('images/cat-sticker-bottom-center.png') }}" alt="">
+            <img class="cat-sticker-float cat-sticker-float-five" src="{{ asset('images/cat-sticker-bottom-right.png') }}" alt="">
+        </div>
+        <img class="cat-cursor-follower" src="{{ asset('images/cat-sticker-portrait.png') }}" alt="" aria-hidden="true">
+
         <header class="site-header">
             <a class="brand-mark" href="#home" aria-label="Kyra Sydney Anos home">kyra<span> / sydney</span></a>
             <nav class="site-nav" aria-label="Main navigation">
                 <a href="#about">about</a>
                 <a href="#skills">skills</a>
-                <a href="#projects">work <sup>03</sup></a>
+                <a href="#projects">work <sup>04</sup></a>
                 <a href="#experience">journal</a>
                 <a href="#studio">studio</a>
                 <a class="nav-contact" href="#contact">contact</a>
@@ -39,13 +48,12 @@
                     <p class="hero-location">Digos City, Philippines <span>·</span> 2026</p>
                 </div>
                 <div class="hero-scene">
-                    <h1 class="hero-name-title" id="hero-title" aria-label="Kyra Sydney Anos">
+                    <h1 class="hero-name-title" id="hero-title" aria-label="Kyra Sydney">
                         <span class="hero-name-line">
                             <span class="hero-name-word" data-letter-hover>Kyra</span>
-                            <span class="hero-name-word" data-letter-hover>Sydney</span>
                         </span>
-                        <span class="hero-name-line hero-name-line-accent">
-                            <span class="hero-name-word" data-letter-hover>Anos</span>
+                        <span class="hero-name-line hero-name-line-offset">
+                            <span class="hero-name-word" data-letter-hover>Sydney</span>
                         </span>
                     </h1>
                     <figure class="hero-portrait">
@@ -53,14 +61,15 @@
                         <img src="{{ asset('images/kyra.jpg') }}" alt="Kyra Sydney Anos" fetchpriority="high">
                         <figcaption>Digital stories <span>Digos City · PH</span></figcaption>
                     </figure>
-                    <div class="hero-titles" role="group" aria-label="Creative Web Designer and Student Developer">
-                        <p class="hero-role hero-role-design"><span data-letter-hover>Creative</span><strong data-letter-hover>Web Designer</strong></p>
+                    <div class="hero-titles" role="group" aria-label="Student Developer">
                         <p class="hero-role hero-role-student"><span data-letter-hover>Student</span><strong data-letter-hover>Developer</strong></p>
                     </div>
                     <div class="hero-sticker-stack" aria-hidden="true">
                         <span class="hero-sticker hero-sticker-one">✳ learning out loud</span>
                         <span class="hero-sticker hero-sticker-two">&lt; HTML / CSS &gt;</span>
                         <span class="hero-sticker hero-sticker-three">learn · create · contribute</span>
+                        <span class="hero-sticker hero-sticker-four">✦ coffee + code</span>
+                        <span class="hero-sticker hero-sticker-five">01 / BUILD</span>
                     </div>
                 </div>
                 <div class="hero-actions">
@@ -85,12 +94,14 @@
                 </div>
                 <h2 class="about-title" id="about-title">Learning by doing.<br><span>Growing as I go.</span></h2>
                 <p class="about-lead">I’m Kyra Sydney Anos, a <mark> third-year Information Technology student</mark> at Davao del Sur State College. I enjoy <mark>working with people</mark>, exploring <mark>creative ideas</mark>, and building my skills one project at a time. Right now, I’m growing my foundations in <mark>web design and development</mark> while showing up for my <mark>campus community</mark>.</p>
+                <img class="about-cat-sticker" src="{{ asset('images/about-cat-sticker.png') }}" alt="" aria-hidden="true" loading="lazy" decoding="async">
             </section>
 
             <section class="content-section projects-section page-shell" id="projects" aria-labelledby="projects-title">
                 <div class="section-heading section-heading-row">
                     <div><p class="eyebrow">a few things i've been part of</p><h2 id="projects-title">Made with others<span class="title-period">.</span></h2></div>
-                    <span class="section-index">03 / SELECTED WORK</span>
+                    <span class="section-index">04 / SELECTED WORK</span>
+                    <span class="projects-cat-peek" aria-hidden="true"><img src="{{ asset('images/projects-cat-sticker.png') }}" alt="" loading="lazy" decoding="async"></span>
                 </div>
                 <div class="project-grid">
                 <button class="project-card project-card-ink" type="button" data-project="project-emong" aria-haspopup="dialog">
@@ -110,6 +121,12 @@
                     <span class="project-image"><img src="{{ asset('images/cultural-landmark-explorer.png') }}" alt="" loading="lazy" decoding="async" width="640" height="360"></span>
                     <span class="project-copy"><strong class="project-title">Cultural Landmark Explorer</strong><span class="project-description">A digital guide to meaningful places and local stories.</span></span>
                     <span class="project-type">INTERACTIVE WEB <span aria-hidden="true">↗</span></span>
+                </button>
+                <button class="project-card project-card-earth" type="button" data-project="project-superconnect" aria-haspopup="dialog">
+                    <span class="project-number">04</span>
+                    <span class="project-image"><img src="{{ asset('images/superconnect.png') }}" alt="SuperConnect health center management system" loading="lazy" decoding="async" width="1504" height="768"></span>
+                    <span class="project-copy"><strong class="project-title">SuperConnect</strong><span class="project-description">A connected health center system for records, care, and local services.</span></span>
+                    <span class="project-type">HEALTH MANAGEMENT <span aria-hidden="true">↗</span></span>
                 </button>
                 </div>
             </section>
@@ -209,8 +226,12 @@
                     <p class="eyebrow">education, community &amp; the in-between</p>
                     <h2 id="journey-title">My path so far<span class="title-period">.</span></h2>
                 </div>
+                <div class="journey-stickers" aria-hidden="true">
+                    <span class="journey-sticker journey-sticker-one">growth in progress</span>
+                    <span class="journey-sticker journey-sticker-two">✦ keep learning</span>
+                </div>
                 <div class="education-grid">
-                    <article class="education-card">
+                    <article class="education-card" tabindex="0" role="button" aria-pressed="false">
                         <div class="education-card-top">
                             <span class="education-kicker">01</span>
                             <span class="education-years">2024 — PRESENT</span>
@@ -221,7 +242,7 @@
                         <p class="education-description">Currently pursuing higher education in IT, focusing on software development, web technologies, and system design.</p>
                         <span class="education-honor">IN PROGRESS</span>
                     </article>
-                    <article class="education-card">
+                    <article class="education-card" tabindex="0" role="button" aria-pressed="false">
                         <div class="education-card-top">
                             <span class="education-kicker">02</span>
                             <span class="education-years">2022 — 2024</span>
@@ -232,7 +253,7 @@
                         <p class="education-description">Graduated with Highest Honors and received the Leadership Award.</p>
                         <span class="education-honor">HIGHEST HONORS</span>
                     </article>
-                    <article class="education-card">
+                    <article class="education-card" tabindex="0" role="button" aria-pressed="false">
                         <div class="education-card-top">
                             <span class="education-kicker">03</span>
                             <span class="education-years">2018 — 2022</span>
@@ -243,7 +264,7 @@
                         <p class="education-description">Pilot student in the Special Program in Foreign Language — Mandarin. Graduated with High Honors.</p>
                         <span class="education-honor">HIGH HONORS</span>
                     </article>
-                    <article class="education-card">
+                    <article class="education-card" tabindex="0" role="button" aria-pressed="false">
                         <div class="education-card-top">
                             <span class="education-kicker">04</span>
                             <span class="education-years">2012 — 2018</span>
@@ -284,6 +305,7 @@
                             <img src="{{ asset('images/studio-poster.jpeg') }}" alt="" loading="lazy">
                             <span class="video-play" aria-hidden="true">▶</span>
                         </span>
+                        <img class="video-sticker" src="{{ asset('images/studio-camera-sticker.png') }}" alt="" aria-hidden="true" loading="lazy" decoding="async">
                         <span class="video-card-copy">
                             <span class="video-card-label">A QUICK INTRODUCTION</span>
                             <strong>Meet Kyra</strong>
@@ -303,6 +325,7 @@
                             Your browser does not support audio playback.
                         </audio>
                         <a class="music-link" href="https://open.spotify.com/track/6uvh0In7u1Xn4HgxOfAn8O" target="_blank" rel="noopener noreferrer">Listen on Spotify instead <span aria-hidden="true">↗</span></a>
+                        <img class="music-sticker" src="{{ asset('images/studio-shoe-sticker.png') }}" alt="" aria-hidden="true" loading="lazy" decoding="async">
                     </article>
                 </div>
             </section>
@@ -312,7 +335,8 @@
                 <h2 id="contact-title">I’d love to hear<br>from you<span class="title-period">.</span></h2>
                 <p class="contact-copy">I’m always happy to meet kind people, talk about creative ideas, and find new ways to learn together.</p>
                 <div class="contact-links">
-                    <a class="button button-dark" href="https://www.instagram.com/ynchixsk" target="_blank" rel="noopener noreferrer">find me on instagram <span aria-hidden="true">↗</span></a>
+                    <a class="button button-dark" href="mailto:kyee.anos@gmail.com">kyee.anos@gmail.com <span aria-hidden="true">↗</span></a>
+                    <a class="button button-outline" href="https://www.instagram.com/ynchixsk" target="_blank" rel="noopener noreferrer">find me on instagram <span aria-hidden="true">↗</span></a>
                     <a class="button button-outline" href="https://www.facebook.com/sea.dney" target="_blank" rel="noopener noreferrer">find me on facebook <span aria-hidden="true">↗</span></a>
                 </div>
             </section>
@@ -341,6 +365,15 @@
             <figure class="project-dialog-image"><img src="{{ asset('images/cultural-landmark-explorer.png') }}" alt="Cultural Landmark Explorer featuring a Cambodian landmark" loading="lazy" decoding="async" width="640" height="360"></figure>
             <p>An interactive web concept for discovering cultural destinations, historical landmarks, and the stories that make local heritage meaningful.</p>
             <span class="dialog-tag">LOCAL STORIES · GROUP PROJECT</span>
+        </dialog>
+        <dialog class="detail-dialog" id="project-superconnect" aria-labelledby="project-superconnect-title">
+            <form method="dialog"><button class="dialog-close" aria-label="Close project details">×</button></form>
+            <p class="eyebrow">PROJECT FILE / 04</p>
+            <h2 id="project-superconnect-title">SuperConnect</h2>
+            <figure class="project-dialog-image"><img src="{{ asset('images/superconnect.png') }}" alt="SuperConnect landing page for Digos City Super Health Center" loading="lazy" decoding="async" width="1504" height="768"></figure>
+            <p>A web-based health center management system developed and deployed for Super Health Digos. It includes patient records, appointments, pharmacy and laboratory tracking, encrypted access control, reports, and an analytics dashboard with disease and medicine forecasting.</p>
+            <p><a class="button button-dark" href="https://superconnect-ye1c.onrender.com/" target="_blank" rel="noopener noreferrer">Visit SuperConnect <span aria-hidden="true">↗</span></a></p>
+            <span class="dialog-tag">HEALTH SYSTEMS · DEPLOYED PROJECT</span>
         </dialog>
         <dialog class="video-dialog" id="video-dialog" aria-labelledby="video-dialog-title">
             <form method="dialog"><button class="dialog-close" aria-label="Close video">×</button></form>
