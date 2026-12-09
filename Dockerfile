@@ -1,9 +1,11 @@
 FROM php:8.4-cli
 
-# Install system libraries and PHP extensions required by Laravel
+# Install system libraries, Node.js/npm, and PHP extensions
 RUN apt-get update && apt-get install -y \
     git \
     unzip \
+    nodejs \
+    npm \
     libzip-dev \
     libxml2-dev \
     libcurl4-openssl-dev \
@@ -17,8 +19,9 @@ COPY --from=composer:latest /usr/bin/composer /usr/bin/composer
 WORKDIR /var/www/html
 COPY . .
 
-# Install PHP dependencies
+# Install PHP & Frontend dependencies and build Vite assets
 RUN composer install --no-dev --optimize-autoloader
+RUN npm install && npm run build
 
 # Set permissions for Laravel storage & cache
 RUN mkdir -p storage/framework/{sessions,views,cache} bootstrap/cache \
