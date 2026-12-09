@@ -3672,7 +3672,7 @@ html[data-theme='dark'] .education-card:hover {
 }
 
 .reveal-on-scroll {
-    opacity: 0;
+    opacity: 1;
     translate: 0 24px;
     transition: opacity 650ms ease, translate 650ms cubic-bezier(.2, .75, .2, 1);
 }
